@@ -1,0 +1,30 @@
+<script>
+    // Радмир ожидает регистрацию события
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof cef !== 'undefined') {
+            // Регистрируем события для Радмира
+            cef.on("updateTab", (playersJson, onlineCount) => {
+                document.getElementById('online').innerText = `Онлайн: ${onlineCount}`;
+                const container = document.getElementById('players');
+                container.innerHTML = '';
+
+                const players = JSON.parse(playersJson);
+                players.forEach(player => {
+                    const row = document.createElement('div');
+                    row.className = 'player-row';
+                    row.innerHTML = `
+                        <div>${player.id}</div>
+                        <div style="color: #e2e8f0;">${player.name}</div>
+                        <div>${player.level}</div>
+                        <div style="color: #22c55e;">${player.ping}</div>
+                    `;
+                    container.appendChild(row);
+                });
+            });
+
+            cef.on("toggleTab", (state) => {
+                document.body.style.display = state ? 'flex' : 'none';
+            });
+        }
+    });
+</script>
